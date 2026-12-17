@@ -27,9 +27,12 @@ const retryable = (status, body) => status >= 500 || status === 429 || (status =
 
 export async function run({ build, base = BASE, secret, adminToken, force = false, skipPhotos = false,
   fetchImpl = fetch, sleep = ms => new Promise(r => setTimeout(r, ms)), log = console.log }) {
+  // x-roam-internal passes the firewall's bot challenge (bypass rule, 2026-12-17);
+  // absent when run manually without the env, which then gets a 429 like any curl.
+  const internal = process.env.ROAM_INTERNAL_TOKEN ? { 'x-roam-internal': process.env.ROAM_INTERNAL_TOKEN } : {}
   const headers = force
-    ? { Authorization: `Bearer ${adminToken}`, Origin: BASE }
-    : { Authorization: `Bearer ${secret}` }
+    ? { ...internal, Authorization: `Bearer ${adminToken}`, Origin: BASE }
+    : { ...internal, Authorization: `Bearer ${secret}` }
 
   async function step(params) {
     const url = `${base}/api/admin/poi-load?${new URLSearchParams({ build, ...params, ...(force ? { force: '1' } : {}) })}`

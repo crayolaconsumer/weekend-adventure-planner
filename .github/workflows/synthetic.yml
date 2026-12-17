@@ -28,4 +28,6 @@ jobs:
           node-version: 22
 
       - name: Check www.go-roam.uk
+        env:
+          ROAM_INTERNAL_TOKEN: "${{ secrets.ROAM_INTERNAL_TOKEN }}"
         run: node scripts/monitor/synthetic.mjs

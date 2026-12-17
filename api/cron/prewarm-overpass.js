@@ -109,7 +109,7 @@ async function warmTarget(origin, target) {
     method: 'POST',
     // The bearer makes the proxy wait for Overpass instead of answering from a stale copy or
     // GeoApify and refreshing in the background, which would put several queries in flight
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.CRON_SECRET}` },
+    headers: { 'Content-Type': 'application/json', ...(process.env.ROAM_INTERNAL_TOKEN ? { 'x-roam-internal': process.env.ROAM_INTERNAL_TOKEN } : {}), Authorization: `Bearer ${process.env.CRON_SECRET}` },
     body: JSON.stringify({ query }),
   })
 
@@ -152,6 +152,7 @@ async function dispatchNext(origin, req, nextIndex, sent, failed, runId, streak 
       method: 'GET',
       headers: {
         Authorization: `Bearer ${cronSecret}`,
+        ...(process.env.ROAM_INTERNAL_TOKEN ? { 'x-roam-internal': process.env.ROAM_INTERNAL_TOKEN } : {}),
       },
     })
 

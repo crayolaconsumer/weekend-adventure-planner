@@ -54,7 +54,9 @@ async function probeCity(origin, city) {
   try {
     const response = await fetch(`${origin}/api/places/overpass/nearby`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      // Internal callers present the shared token so the firewall's bot challenge
+      // doesn't 429 the probe (x-roam-internal bypass rule, added 2026-12-17).
+      headers: { 'Content-Type': 'application/json', ...(process.env.ROAM_INTERNAL_TOKEN ? { 'x-roam-internal': process.env.ROAM_INTERNAL_TOKEN } : {}) },
       body: JSON.stringify({ query }),
       signal: controller.signal,
     })

@@ -53,11 +53,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           POI_LOAD_SECRET: ${{ secrets.POI_LOAD_SECRET }}
+          ROAM_INTERNAL_TOKEN: "***${{ secrets.ROAM_INTERNAL_TOKEN }}"
         run: |
           mkdir -p "$WORK"
           active=
           if [ -n "$POI_LOAD_SECRET" ] && code=$(curl -sS -o "$RUNNER_TEMP/status.json" -w '%{http_code}' --max-time 30 \
-              -H "Authorization: Bearer ${POI_LOAD_SECRET}" "https://www.go-roam.uk/api/admin/poi-load?step=status"); then
+              -H "Authorization: Bearer ${POI_LOAD_SECRET}" -H "x-roam-internal: ${ROAM_INTERNAL_TOKEN}" "https://www.go-roam.uk/api/admin/poi-load?step=status"); then
             [ "$code" = 200 ] && active=$(jq -r '.active_release_tag // ""' "$RUNNER_TEMP/status.json" 2>/dev/null || true)
           fi
           if [[ "$active" =~ ^poi-[a-z]{2,8}-[0-9]{8}T[0-9]{4}Z(-f[0-9]+)?$ ]]; then
@@ -198,6 +199,7 @@ jobs:
         if: ${{ inputs.load }}
         env:
           POI_LOAD_SECRET: ${{ secrets.POI_LOAD_SECRET }}
+          ROAM_INTERNAL_TOKEN: "***${{ secrets.ROAM_INTERNAL_TOKEN }}"
           BUILD_ID: ${{ steps.publish.outputs.build_id }}
         run: |
           if [ -z "$POI_LOAD_SECRET" ]; then
@@ -217,6 +219,7 @@ jobs:
         timeout-minutes: 15
         env:
           POI_LOAD_SECRET: ${{ secrets.POI_LOAD_SECRET }}
+          ROAM_INTERNAL_TOKEN: "***${{ secrets.ROAM_INTERNAL_TOKEN }}"
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
@@ -226,7 +229,7 @@ jobs:
           id_re='^[a-z]{2,8}-[0-9]{8}T[0-9]{4}Z(-f[0-9]+)?$'
           args=(--tiles "$WORK/tiles" --switch-only)
           if code=$(curl -sS -o "$RUNNER_TEMP/tiles-status.json" -w '%{http_code}' --max-time 30 \
-              -H "Authorization: Bearer ${POI_LOAD_SECRET}" "https://www.go-roam.uk/api/admin/poi-load?step=status") && [ "$code" = 200 ]; then
+              -H "Authorization: Bearer ${POI_LOAD_SECRET}" -H "x-roam-internal: ${ROAM_INTERNAL_TOKEN}" "https://www.go-roam.uk/api/admin/poi-load?step=status") && [ "$code" = 200 ]; then
             active=$(jq -r '.active_build_id // ""' "$RUNNER_TEMP/tiles-status.json" 2>/dev/null || true)
             previous=$(jq -r '.previous_release_tag // "" | sub("^poi-"; "")' "$RUNNER_TEMP/tiles-status.json" 2>/dev/null || true)
             if [[ "$active" =~ $id_re ]]; then
@@ -251,11 +254,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           POI_LOAD_SECRET: ${{ secrets.POI_LOAD_SECRET }}
+          ROAM_INTERNAL_TOKEN: "***${{ secrets.ROAM_INTERNAL_TOKEN }}"
           BUILD_ID: ${{ steps.publish.outputs.build_id }}
         run: |
           tag_re='^poi-[a-z]{2,8}-[0-9]{8}T[0-9]{4}Z(-f[0-9]+)?$'
           if ! code=$(curl -sS -o "$RUNNER_TEMP/status.json" -w '%{http_code}' --max-time 30 \
-              -H "Authorization: Bearer ${POI_LOAD_SECRET}" "https://www.go-roam.uk/api/admin/poi-load?step=status") || [ "$code" != 200 ]; then
+              -H "Authorization: Bearer ${POI_LOAD_SECRET}" -H "x-roam-internal: ${ROAM_INTERNAL_TOKEN}" "https://www.go-roam.uk/api/admin/poi-load?step=status") || [ "$code" != 200 ]; then
             echo "Loader status unavailable: not pruning"
             exit 0
           fi

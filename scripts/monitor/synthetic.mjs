@@ -36,7 +36,7 @@ async function attempt(check) {
   try {
     const res = await fetch(BASE + check.path, {
       method: check.method || 'GET',
-      headers: { 'User-Agent': UA, ...(check.body ? { 'Content-Type': 'application/json', Origin: BASE } : {}) },
+      headers: { 'User-Agent': UA, ...(process.env.ROAM_INTERNAL_TOKEN ? { 'x-roam-internal': process.env.ROAM_INTERNAL_TOKEN } : {}), ...(check.body ? { 'Content-Type': 'application/json', Origin: BASE } : {}) },
       body: check.body ? JSON.stringify(check.body) : undefined,
       signal: AbortSignal.timeout(check.maxMs + 5000),
     })
