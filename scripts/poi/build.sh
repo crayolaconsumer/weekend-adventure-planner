@@ -21,7 +21,7 @@ WORK=${WORK:-/tmp/roam-poi}
 EXTRACTS=${EXTRACTS:-"europe/great-britain europe/ireland-and-northern-ireland"}
 REGION=${REGION:-uk}
 GEOFABRIK=https://download.geofabrik.de
-UA='ROAM-poi-build/1.0 (https://www.go-roam.uk; support@extrastaff.com)'
+UA='ROAM-poi-build/1.0 (https://www.go-roam.uk)'
 
 # Geofabrik outages last minutes (502 on 2 Oct, a redirect loop on 1 Oct): wait them out.
 # A 404 on a stable file is permanent, so curl fails fast on 404 (no --retry-all-errors) and the

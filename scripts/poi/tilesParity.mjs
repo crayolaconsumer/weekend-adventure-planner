@@ -102,7 +102,7 @@ async function main() {
     if (a['local-only']) { results.push(row); console.log(`${i + 1}/${set.length} ${q.name} ${q.radius} ${q.category}: local n=${tiles.all.r?.n ?? tiles.cap.r?.n}`); continue }
     const t = Date.now()
     const res = await fetch(`${a.base}/api/places/overpass/nearby`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'User-Agent': 'ROAM-tiles-parity/1.0 (support@extrastaff.com)' },
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'User-Agent': 'ROAM-tiles-parity/1.0 (https://www.go-roam.uk)' },
       body: JSON.stringify({ query: q.query }),
     })
     const body = await res.text()
@@ -135,7 +135,7 @@ async function main() {
       const plan = parseQuery(ql)
       const tiles = await getTilePois(plan, ql, { store: idStore })
       const r = await fetch(`${a.base}/api/places/overpass/nearby`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', 'User-Agent': 'ROAM-tiles-parity/1.0 (support@extrastaff.com)' },
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'User-Agent': 'ROAM-tiles-parity/1.0 (https://www.go-roam.uk)' },
         body: JSON.stringify({ query: ql }),
       })
       const prodBody = await r.text()

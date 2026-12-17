@@ -19,7 +19,7 @@
 import { withCors } from './lib/cors.js'
 import { dropRateLimitHeaders } from './lib/rateLimit.js'
 
-const USER_AGENT = 'ROAM/1.0 (+https://www.go-roam.uk; support@extrastaff.com)'
+const USER_AGENT = 'ROAM/1.0 (+https://www.go-roam.uk)'
 const GRID = 10 // 0.1° cells
 
 // MET symbol_code (suffix _day/_night/_polartwilight dropped) -> WMO code.

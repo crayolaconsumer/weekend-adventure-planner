@@ -114,7 +114,7 @@ async function handler(req, res) {
     const upstream = await fetch(url, {
       redirect: 'follow',
       headers: {
-        'User-Agent': 'ROAM/1.0 (https://go-roam.uk; support@extrastaff.com)',
+        'User-Agent': 'ROAM/1.0 (https://go-roam.uk)',
         'Accept': 'application/json'
       }
     })

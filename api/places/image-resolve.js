@@ -46,7 +46,7 @@ const MEMORY_TTL_MS = 60 * 60 * 1000
 const memCache = new Map()
 
 const POLITE_HEADERS = {
-  'User-Agent': 'ROAM/1.0 (https://go-roam.uk; support@extrastaff.com)',
+  'User-Agent': 'ROAM/1.0 (https://go-roam.uk)',
   'Accept': 'application/json'
 }
 

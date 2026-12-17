@@ -32,7 +32,7 @@ export const CITIES = {
   'edinburgh-5': [55.9533, -3.1883, 5000],
 }
 const ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter']
-const UA = 'ROAM-eval-fixtures/1.0 (https://www.go-roam.uk; support@extrastaff.com)'
+const UA = 'ROAM-eval-fixtures/1.0 (https://www.go-roam.uk)'
 const r7 = x => Math.round(x * 1e7) / 1e7
 const T = { node: 1, way: 2, relation: 3 }
 

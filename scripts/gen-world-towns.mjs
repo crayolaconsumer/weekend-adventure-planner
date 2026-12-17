@@ -20,7 +20,7 @@ const OUT = new URL('../shared/worldTowns.mjs', import.meta.url)
 const DIR = '/tmp/world-towns'
 const CACHE = `${DIR}/cache.json`
 const LOG = `${DIR}/progress.log`
-const UA = 'ROAM/1.0 (+https://www.go-roam.uk; support@extrastaff.com)'
+const UA = 'ROAM/1.0 (+https://www.go-roam.uk)'
 const SPACING_MS = 1100
 mkdirSync(DIR, { recursive: true })
 const log = msg => { const line = `${new Date().toISOString()} ${msg}`; console.log(line); appendFileSync(LOG, line + '\n') }

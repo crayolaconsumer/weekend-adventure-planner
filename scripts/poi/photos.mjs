@@ -24,7 +24,7 @@ import { parseArgs } from 'node:util'
 import { pathToFileURL } from 'node:url'
 import { isDistressingImage, isEventEntity } from '../../shared/placeTopic.mjs'
 
-export const UA = 'ROAM-poi-build/1.0 (https://www.go-roam.uk; support@extrastaff.com)'
+export const UA = 'ROAM-poi-build/1.0 (https://www.go-roam.uk)'
 export const BATCH = 50
 export const ROTATE_DAYS = 30
 // ~2 requests per 50 keys at 1 req/s: 40k keys is about 27 minutes

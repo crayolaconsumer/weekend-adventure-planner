@@ -31,7 +31,7 @@ const log = msg => { const line = `${new Date().toISOString()} ${msg}`; console.
 // queries (the .fr one has no area database at all). Tiles overlap Ireland and
 // the French coast; verification drops those towns (they resolve outside GB).
 const MIRRORS = ['https://overpass-api.de/api/interpreter', 'https://overpass.openstreetmap.fr/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
-const UA = 'ROAM/1.0 (+https://www.go-roam.uk; support@extrastaff.com)'
+const UA = 'ROAM/1.0 (+https://www.go-roam.uk)'
 const NEAR_KM = 15
 const CACHE = '/tmp/uk-towns/osm-towns.json'
 // One UK-wide query times out on busy mirrors; 8 tiles (still clipped to the UK) don't

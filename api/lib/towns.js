@@ -23,7 +23,7 @@ import { APP_STORE_ID, APP_STORE_URL, PLAY_STORE_URL } from '../../shared/appLin
 
 const SITE = 'https://www.go-roam.uk'
 const NOMINATIM = 'https://nominatim.openstreetmap.org'
-const USER_AGENT = 'ROAM/1.0 (+https://www.go-roam.uk; support@extrastaff.com)'
+const USER_AGENT = 'ROAM/1.0 (+https://www.go-roam.uk)'
 const GEO_TTL = 30 * 24 * 60 * 60
 const MISS_TTL = 24 * 60 * 60
 // A near-me slug must resolve back to within this distance of the user,

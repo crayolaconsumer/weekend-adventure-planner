@@ -17,7 +17,7 @@ import { pathToFileURL } from 'node:url'
 
 // The app's own endpoints, in order: a 504 or network error tries the next
 const OVERPASS = ['https://overpass.openstreetmap.fr/api/interpreter', 'https://overpass-api.de/api/interpreter']
-const UA = 'ROAM-shadow-check/1.0 (https://www.go-roam.uk; support@extrastaff.com)'
+const UA = 'ROAM-shadow-check/1.0 (https://www.go-roam.uk)'
 
 export function jaccard(dbIds, liveEls) {
   const ids = new Set(liveEls.map(el => `${el.type}/${el.id}`))

@@ -462,7 +462,7 @@ async function fetchOverpass(upstreamQuery, keys, t0) {
           // OSM Foundation Overpass usage policy requires an identifying
           // User-Agent with a contact URL. Without this, OSM operators
           // can (and have) blocked anonymous traffic at the IP range.
-          'User-Agent': 'ROAM/1.0 (+https://www.go-roam.uk; support@extrastaff.com)'
+          'User-Agent': 'ROAM/1.0 (+https://www.go-roam.uk)'
         },
         body: `data=${encodeURIComponent(upstreamQuery)}`,
         signal: controller.signal

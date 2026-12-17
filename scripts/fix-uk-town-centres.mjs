@@ -14,7 +14,7 @@ import { slugify } from '../shared/townSlug.mjs'
 import { UK_TOWNS } from '../shared/ukTowns.mjs'
 import { distanceKm } from '../api/lib/towns.js'
 
-const UA = 'ROAM/1.0 (+https://www.go-roam.uk; support@extrastaff.com)'
+const UA = 'ROAM/1.0 (+https://www.go-roam.uk)'
 // Public mirrors refuse or time out on big tiles (checked 7 Oct 2026: only overpass-api.de
 // answered, and only small boxes), so 1-degree tiles, one at a time
 const MIRRORS = ['https://overpass-api.de/api/interpreter']
