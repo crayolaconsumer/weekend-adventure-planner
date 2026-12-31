@@ -36,6 +36,10 @@
     {
       "path": "/api/cron/gh-dispatch?workflow=poi-build",
       "schedule": "15 2 * * *"
+    },
+    {
+      "path": "/api/cron/poi-build-retry",
+      "schedule": "15 4 * * *"
     }
   ],
   "functions": {
@@ -50,6 +54,9 @@
       "includeFiles": "dist/index.html"
     },
     "api/cron/gh-dispatch.js": {
+      "maxDuration": 40
+    },
+    "api/cron/poi-build-retry.js": {
       "maxDuration": 40
     },
     "api/cron/prewarm-overpass.js": {
